@@ -1,0 +1,144 @@
+<div class="main-content">
+  
+  <!-- Visual Error Toast -->
+  <div class="error-toast" *ngIf="errorMessage">
+    <span>{{ errorMessage }}</span>
+    <button class="error-toast-close" (click)="errorMessage = ''">×</button>
+  </div>
+
+  <div class="card">
+    <!-- Header with Search Input and Add Button (D3) -->
+    <div class="card-header">
+      <div class="search-input-wrapper">
+        <input
+          type="text"
+          class="input-control"
+          placeholder="Search..."
+          [value]="searchTerm"
+          (input)="onSearch($event)"
+        />
+      </div>
+      <button class="btn btn-primary" routerLink="/products/add">
+        Agregar
+      </button>
+    </div>
+
+    <!-- Table Responsive Container (D1 & D3) -->
+    <div class="table-responsive">
+      <table class="premium-table">
+        <thead>
+          <tr>
+            <th style="width: 80px;">Logo</th>
+            <th>Nombre del producto</th>
+            <th>Descripción <span style="cursor: help; color: var(--text-muted);" title="Descripción detallada del producto">ℹ</span></th>
+            <th>Fecha de liberación <span style="cursor: help; color: var(--text-muted);" title="Fecha de lanzamiento del producto al mercado">ℹ</span></th>
+            <th>Fecha de reestructuración <span style="cursor: help; color: var(--text-muted);" title="Fecha de revisión obligatoria">ℹ</span></th>
+            <th style="width: 60px;"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Skeleton Loader rows shown while loading -->
+          <ng-container *ngIf="loading">
+            <tr class="skeleton-row" *ngFor="let i of [1, 2, 3, 4, 5]">
+              <td><div class="skeleton-circle"></div></td>
+              <td><div class="skeleton-box" style="width: 70%;"></div></td>
+              <td><div class="skeleton-box" style="width: 90%;"></div></td>
+              <td><div class="skeleton-box" style="width: 50%;"></div></td>
+              <td><div class="skeleton-box" style="width: 50%;"></div></td>
+              <td><div class="skeleton-box" style="width: 20px;"></div></td>
+            </tr>
+          </ng-container>
+
+          <!-- Actual Loaded data -->
+          <ng-container *ngIf="!loading">
+            <!-- No records state -->
+            <tr *ngIf="displayProducts.length === 0">
+              <td colspan="6" class="no-records">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293H10.05a1 1 0 01-.707-.293L6.93 14.293A1 1 0 006.22 14H4" />
+                </svg>
+                <p>No se encontraron productos financieros registrados.</p>
+              </td>
+            </tr>
+
+            <!-- Render Products -->
+            <tr *ngFor="let product of displayProducts">
+              <td>
+                <img
+                  *ngIf="product.logo && !logoErrorMap[product.id]"
+                  [src]="product.logo"
+                  (error)="handleLogoError(product.id)"
+                  alt="Logo"
+                  class="logo-img"
+                />
+                <div *ngIf="!product.logo || logoErrorMap[product.id]" class="logo-fallback">
+                  {{ getLogoInitials(product.name) }}
+                </div>
+              </td>
+              <td style="font-weight: 500;">{{ product.name }}</td>
+              <td>{{ product.description }}</td>
+              <td>{{ product.date_release | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+              <td>{{ product.date_revision | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+              <td>
+                <div class="context-menu-wrapper">
+                  <button type="button" class="btn-icon" (click)="toggleDropdown(product.id, $event)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="5" r="1"></circle>
+                      <circle cx="12" cy="12" r="1"></circle>
+                      <circle cx="12" cy="19" r="1"></circle>
+                    </svg>
+                  </button>
+                  <div class="dropdown-menu" [class.show]="activeDropdownId === product.id">
+                    <button type="button" class="dropdown-item" (click)="onEdit(product)">Editar</button>
+                    <button type="button" class="dropdown-item" style="color: var(--error-color);" (click)="onDeleteClick(product)">Eliminar</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Table Footer with Paging & Record Limits (F3) -->
+    <div class="table-footer" *ngIf="!loading">
+      <div class="records-count">
+        {{ filteredProducts.length }} Resultados
+      </div>
+
+      <!-- Pagination controls for better UX -->
+      <div class="pagination-controls" *ngIf="totalPages > 1">
+        <button class="btn-page" [disabled]="currentPage === 1" (click)="onPageChange(currentPage - 1)">
+          ‹
+        </button>
+        <button
+          *ngFor="let page of [].constructor(totalPages); let index = index"
+          class="btn-page"
+          [class.active]="currentPage === (index + 1)"
+          (click)="onPageChange(index + 1)"
+        >
+          {{ index + 1 }}
+        </button>
+        <button class="btn-page" [disabled]="currentPage === totalPages" (click)="onPageChange(currentPage + 1)">
+          ›
+        </button>
+      </div>
+
+      <div class="page-size-selector">
+        <select class="page-size-select" [value]="pageSize" (change)="onPageSizeChange($event)">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="20">20</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal confirmation (F6 & D4) -->
+<app-modal
+  [show]="showDeleteModal"
+  [productName]="productToDelete ? productToDelete.name : ''"
+  (confirm)="confirmDelete()"
+  (cancel)="cancelDelete()"
+></app-modal>

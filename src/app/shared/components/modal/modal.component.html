@@ -1,0 +1,15 @@
+<div class="modal-overlay" [class.show]="show" (click)="onCancel()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-body">
+      ¿Estás seguro de eliminar el producto {{ productName }}?
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" (click)="onCancel()">
+        Cancelar
+      </button>
+      <button type="button" class="btn btn-primary" (click)="onConfirm()">
+        Confirmar
+      </button>
+    </div>
+  </div>
+</div>

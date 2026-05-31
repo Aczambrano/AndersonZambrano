@@ -1,0 +1,128 @@
+<div class="main-content">
+  <div class="form-container">
+    <h2 class="form-title">Formulario de Registro</h2>
+
+    <div class="error-toast" *ngIf="errorMessage">
+      <span>{{ errorMessage }}</span>
+      <button class="error-toast-close" (click)="errorMessage = ''">×</button>
+    </div>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-grid">
+        
+        <div class="form-group">
+          <label for="id" class="form-label">ID</label>
+          <input
+            id="id"
+            type="text"
+            formControlName="id"
+            class="input-control"
+            [class.is-invalid]="isFieldInvalid('id')"
+            placeholder="ej. trj-crd"
+          />
+          <div class="validation-error" *ngIf="isFieldInvalid('id')">
+            <span *ngIf="getFieldError('id', 'required')">¡Este campo es requerido!</span>
+            <span *ngIf="getFieldError('id', 'minlength')">Mínimo 3 caracteres.</span>
+            <span *ngIf="getFieldError('id', 'maxlength')">Máximo 10 caracteres.</span>
+            <span *ngIf="getFieldError('id', 'idExists')">¡El ID ya existe!</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="name" class="form-label">Nombre</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            class="input-control"
+            [class.is-invalid]="isFieldInvalid('name')"
+            placeholder="ej. Tarjeta de Crédito"
+          />
+          <div class="validation-error" *ngIf="isFieldInvalid('name')">
+            <span *ngIf="getFieldError('name', 'required')">¡Este campo es requerido!</span>
+            <span *ngIf="getFieldError('name', 'minlength')">Mínimo 5 caracteres.</span>
+            <span *ngIf="getFieldError('name', 'maxlength')">Máximo 100 caracteres.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="description" class="form-label">Descripción</label>
+          <input
+            id="description"
+            type="text"
+            formControlName="description"
+            class="input-control"
+            [class.is-invalid]="isFieldInvalid('description')"
+            placeholder="ej. Tarjeta de consumo..."
+          />
+          <div class="validation-error" *ngIf="isFieldInvalid('description')">
+            <span *ngIf="getFieldError('description', 'required')">¡Este campo es requerido!</span>
+            <span *ngIf="getFieldError('description', 'minlength')">Mínimo 10 caracteres.</span>
+            <span *ngIf="getFieldError('description', 'maxlength')">Máximo 200 caracteres.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="logo" class="form-label">Logo (URL)</label>
+          <input
+            id="logo"
+            type="text"
+            formControlName="logo"
+            class="input-control"
+            [class.is-invalid]="isFieldInvalid('logo')"
+            placeholder="ej. https://link.to/image.png"
+          />
+          <div class="validation-error" *ngIf="isFieldInvalid('logo')">
+            <span *ngIf="getFieldError('logo', 'required')">¡Este campo es requerido!</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="date_release" class="form-label">Fecha de Liberación</label>
+          <input
+            id="date_release"
+            type="date"
+            formControlName="date_release"
+            class="input-control"
+            [class.is-invalid]="isFieldInvalid('date_release')"
+          />
+          <div class="validation-error" *ngIf="isFieldInvalid('date_release')">
+            <span *ngIf="getFieldError('date_release', 'required')">¡Este campo es requerido!</span>
+            <span *ngIf="getFieldError('date_release', 'invalidReleaseDate')">Debe ser igual o posterior a la fecha actual.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="date_revision" class="form-label">Fecha de Revisión</label>
+          <input
+            id="date_revision"
+            type="date"
+            formControlName="date_revision"
+            class="input-control"
+            [class.is-invalid]="isFieldInvalid('date_revision')"
+            readonly
+          />
+          <div class="validation-error" *ngIf="isFieldInvalid('date_revision')">
+            <span *ngIf="getFieldError('date_revision', 'required')">¡Este campo es requerido!</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" (click)="onReset()">
+          Reiniciar
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="productForm.pending">
+          {{ isEditMode ? 'Guardar' : 'Enviar' }}
+        </button>
+      </div>
+    </form>
+    
+    <div style="margin-top: 2rem; text-align: center;">
+      <a routerLink="/products" style="color: var(--primary-color); font-size: 0.875rem; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 0.25rem;">
+        ← Volver al Listado
+      </a>
+    </div>
+  </div>
+</div>

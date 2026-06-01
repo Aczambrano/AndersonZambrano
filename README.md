@@ -1,27 +1,64 @@
-# AngularFinancialApp
+# Frontend de Productos Financieros
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.2.13.
+Este proyecto es la resolución de la prueba técnica para la gestión de productos financieros. Está desarrollado utilizando **Angular 14** y sigue principios de *Clean Code*, *Clean Architecture* y buenas prácticas de desarrollo. Todo el diseño y estilización se realizó utilizando **CSS Puro (Vanilla CSS)**, sin depender de librerías externas o frameworks como Bootstrap o Tailwind.
 
-## Development server
+## Requisitos Previos
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+Antes de ejecutar este proyecto, asegúrate de tener instalados los siguientes componentes en tu entorno local:
 
-## Code scaffolding
+- **Node.js**: Versión 14 o superior (recomendado).
+- **Angular CLI**: Versión 14 (`npm install -g @angular/cli@14`).
+- **Backend API**: La API de productos (servidor local) debe estar en ejecución en `http://localhost:3002`. Asegúrate de iniciarla antes de realizar operaciones de CRUD en el frontend.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Instalación
 
-## Build
+1. Clona o descarga el repositorio del proyecto.
+2. Abre una terminal y sitúate en el directorio raíz del proyecto (`financial-products`).
+3. Instala todas las dependencias del proyecto ejecutando:
+   ```bash
+   npm install
+   ```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Ejecución de la Aplicación
 
-## Running unit tests
+Para iniciar el servidor de desarrollo local, asegúrate de que tu backend está corriendo y luego ejecuta el siguiente comando en la raíz del proyecto:
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+```bash
+npm start
+```
+O de forma alternativa:
+```bash
+ng serve
+```
 
-## Running end-to-end tests
+Una vez que compile, abre tu navegador web y navega a `http://localhost:4200/`. La aplicación se recargará automáticamente cada vez que realices cambios en los archivos fuente.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Funcionalidades Principales
 
-## Further help
+- **Listado de Productos**: Visualización tabular de productos con buscador integrado y menú contextual (editar/eliminar).
+- **Paginación Local**: Posibilidad de cambiar la cantidad de resultados por página (5, 10, 20).
+- **Gestión de Productos (Formulario)**:
+  - Validaciones síncronas para campos requeridos y restricciones lógicas (ej. fecha de liberación mayor o igual al día actual).
+  - Autocálculo de la fecha de reestructuración sumando exactamente 1 año a la fecha de liberación.
+  - Validación **asíncrona** en tiempo real para verificar si el ID del producto ingresado ya existe en la base de datos (con efecto debounce).
+- **Interfaz "Premium" y Responsiva**: Diseño interactivo, transiciones, *skeleton loaders* simulando la carga, y manejo de excepciones presentados en pantalla mediante mensajes visuales (toasts / debajo de inputs).
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Pruebas Unitarias y Cobertura (Coverage)
+
+Se han implementado pruebas robustas utilizando **Jasmine y Karma**, enfocadas tanto en los validadores asíncronos como en la lógica y renderizado de los componentes (`product-list` y `product-form`), superando el **90% de cobertura de código**.
+
+Para ejecutar la batería de pruebas y visualizar el reporte de cobertura en la consola, ejecuta el siguiente comando:
+
+```bash
+npm test -- --code-coverage
+```
+
+### Visualizar el reporte detallado
+Al finalizar la ejecución del comando anterior, se generará una carpeta `coverage/` en el directorio del proyecto. Puedes abrir el archivo `coverage/financial-products/index.html` en tu navegador web para visualizar el análisis de cobertura línea por línea de cada componente, servicio y validador del sistema.
+
+## Arquitectura
+
+El proyecto sigue una organización modular enfocada en escalabilidad:
+- `src/app/core/`: Contiene los elementos fundamentales (modelos, servicios de API y validadores personalizados síncronos/asíncronos).
+- `src/app/shared/`: Componentes reutilizables, como el modal genérico de confirmación (`app-modal`).
+- `src/app/components/`: Componentes visuales acoplados a las características (Feature Components), en este caso las vistas de listado y de formulario.

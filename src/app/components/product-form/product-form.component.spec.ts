@@ -20,8 +20,8 @@ describe('ProductFormComponent', () => {
       name: 'Tarjeta de Crédito',
       description: 'Tarjeta de consumo bancaria',
       logo: 'logo.png',
-      date_release: '2026-05-30',
-      date_revision: '2027-05-30'
+      date_release: '2026-12-01',
+      date_revision: '2027-12-01'
     }
   ];
 
@@ -83,8 +83,8 @@ describe('ProductFormComponent', () => {
     });
 
     it('should automatically calculate revision date when release date changes', () => {
-      component.productForm.get('date_release')?.setValue('2026-05-30');
-      expect(component.productForm.get('date_revision')?.value).toBe('2027-05-30');
+      component.productForm.get('date_release')?.setValue('2026-12-01');
+      expect(component.productForm.get('date_revision')?.value).toBe('2027-12-01');
 
       component.productForm.get('date_release')?.setValue('');
       expect(component.productForm.get('date_revision')?.value).toBe('');
@@ -99,8 +99,8 @@ describe('ProductFormComponent', () => {
         name: 'Tarjeta de Crédito',
         description: 'Tarjeta de consumo bancaria',
         logo: 'logo.png',
-        date_release: '2026-05-30',
-        date_revision: '2027-05-30'
+        date_release: '2026-12-01',
+        date_revision: '2027-12-01'
       });
 
       component.onSubmit();
@@ -119,8 +119,8 @@ describe('ProductFormComponent', () => {
         name: 'Tarjeta de Crédito',
         description: 'Tarjeta de consumo bancaria',
         logo: 'logo.png',
-        date_release: '2026-05-30',
-        date_revision: '2027-05-30'
+        date_release: '2026-12-01',
+        date_revision: '2027-12-01'
       });
 
       component.onSubmit();
